@@ -1,6 +1,6 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
 class E{constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this.attrs={};this.className='';this._text='';this.classList={toggle:(k,on)=>{let s=new Set(this.className.split(' ').filter(Boolean));if(on===undefined)on=!s.has(k);if(on)s.add(k);else s.delete(k);this.className=[...s].join(' ')},add:k=>this.classList.toggle(k,true),remove:k=>this.classList.toggle(k,false)};this.style={setProperty(){}}}get lastChild(){return this.children.at(-1)}set textContent(x){this._text=String(x);this.children=[]}get textContent(){return this._text+this.children.map(c=>c.textContent??c).join('')}append(...c){c.forEach(x=>{if(typeof x==='object')x.parent=this;this.children.push(x)})}replaceChildren(...c){this.children=[];this._text='';this.append(...c)}setAttribute(k,v){this.attrs[k]=v}querySelectorAll(s){const r=[];const walk=e=>{for(const c of e.children){if(typeof c!=='object')continue;if(s==='.word'&&c.className.split(' ').includes('word')||s==='.letterLine'&&c.className.split(' ').includes('letterLine')||s==='[data-tab]'&&c.dataset.tab||s==='[data-token]'&&c.dataset.token)r.push(c);walk(c)}};walk(this);return r}querySelector(s){return this.querySelectorAll(s)[0]||null}after(e){this.parent.children.splice(this.parent.children.indexOf(this)+1,0,e);e.parent=this.parent}scrollIntoView(){}}
-const html=fs.readFileSync(require('path').join(__dirname,'../index.html'),'utf8'),root=new E(),map={};for(const match of html.split('<script>')[0].matchAll(/id="([^"]+)"/g)){const e=new E();e.id=match[1];map[e.id]=e;root.append(e)}for(const t of ['reader','alphabet','garden','about']){const e=new E('button');e.dataset.tab=t;root.append(e)}
+const html=fs.readFileSync(require('path').join(__dirname,'../index.html'),'utf8'),root=new E(),map={};for(const match of html.split('<script>')[0].matchAll(/id="([^"]+)"/g)){const e=new E();e.id=match[1];map[e.id]=e;root.append(e)}for(const t of ['reader','alphabet','garden','network','about']){const e=new E('button');e.dataset.tab=t;root.append(e)}
 const saved=new Map(),document={getElementById:id=>map[id]||null,createElement:t=>new E(t),createTextNode:t=>t,querySelectorAll:s=>root.querySelectorAll(s),querySelector:s=>root.querySelector(s),body:root,documentElement:new E()};
 const context={document,window:{},localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)},crypto:require('crypto').webcrypto,setTimeout:()=>0,speechSynthesis:{getVoices:()=>[]},console,confirm:()=>true};vm.createContext(context);vm.runInContext(html.split('<script>')[1].split('</script>')[0],context);const run=s=>vm.runInContext(s,context);assert.equal(run('TOKENS.length'),434);assert.equal(map.verses.children.length,31);assert.equal(map.letters.children.length,27);run("touch('01Nvk')");assert.match(map.wordRef.textContent,/Sound/);assert.match(map.readerStatus.textContent,/No local Hebrew voice/);run("touch('01Nvk')");assert.match(map.wordContent.textContent,/bara/);for(let i=0;i<5;i++)run("touch('01Nvk')");assert.match(map.wordContent.textContent,/Advanced analysis/);assert.match(map.wordContent.textContent,/ברא/);run("touch('01Nvk')");assert.equal(run("steps.get('01Nvk')"),0);run("changeTab('garden')");assert.match(map.gardenItems.textContent,/create/);run('endReading()');assert.equal(JSON.parse(saved.get('hrl.reader.v0.1')).sessions.length,1);run('endReading()');assert.equal(JSON.parse(saved.get('hrl.reader.v0.1')).sessions.length,1);context.localStorage.setItem=()=>{throw Error('quota')};run("touch('01Nvk')");assert.match(run('storageIssue'),/unavailable or full/);assert.ok(run('pending.length')>0);console.log('PASS DOM-mock: 434 tokens / 31 verses / 27 letters / 7 reveal stages / wrap / no-voice / Garden / session idempotence / quota warning');
 context.localStorage.setItem=(k,v)=>saved.set(k,v);
@@ -136,3 +136,46 @@ run("showLetter('ב')");
 assert.match(map.letterInfo.textContent,/Bet · Sound: b \/ v/);
 assert.match(map.letterInfo.textContent,/dagesh/);
 console.log('PASS v0.4.1: all 27 consonant/form cards and 15 mark cards show separate names and sounds; four visible contrasts and accessible labels');
+// v0.5: source-backed connection indexes and navigation without automatic support.
+map.clearData.onclick();
+assert.equal(run("NETWORK_KINDS.length"),6);
+assert.equal(run("CONNECTIONS.indexes.lemma.get('430').length"),32);
+assert.ok(run("CONNECTIONS.indexes.letter.get('ב').every(t=>t.surface.includes('ב'))"));
+assert.ok(run("CONNECTIONS.indexes.mark.get('בַ').every(t=>t.surface.includes('\u05B7'))"));
+assert.ok(run("CONNECTIONS.indexes.root.get('ברא').every(t=>t.root==='ברא')"));
+assert.ok(run("CONNECTIONS.indexes.morphology.get('Vqp3ms').every(t=>t.morph.slice(1).split('/').includes('Vqp3ms'))"));
+assert.equal(run("CONNECTIONS.verseLex.size"),31);
+assert.ok(run("relatedVerses(1).every(x=>x.verse!==1&&x.shared.length>0)"));
+assert.equal(run("profile.events.length"),0);
+run("showNetwork('lemma','430')");
+assert.equal(run('activeTab'),'network');
+assert.match(map.networkStatus.textContent,/32 matching word occurrences/);
+assert.equal(map.networkResults.children.length,12);
+assert.equal(run("profile.events.length"),0); // looking at index is not a word-assistance request
+run("netPage=2;renderNetwork()");
+assert.equal(map.networkResults.children.length,8);
+assert.match(map.networkPages.textContent,/25–32 of 32/);
+run("openNetworkOccurrence('lemma','430','01TyA')");
+assert.equal(run('selected'),'01TyA');
+assert.equal(run("steps.has('01TyA')"),false);
+assert.match(map.wordRef.textContent,/Genesis 1:1 · Text/);
+assert.equal(run("learnerModel(profile.events).occurrences"),0);
+assert.equal(run("learnerModel(profile.events).networkWordVisits"),1);
+assert.ok(run("validateProfile(profile)"));
+const beforeNetwork=run('profile.events.length');
+run("openNetworkOccurrence('root','ברא','01TyA')");
+assert.equal(run('profile.events.length'),beforeNetwork); // unrelated target rejected
+run("showNetwork('verse','1')");
+assert.match(map.networkStatus.textContent,/vocabulary overlap/);
+const verseTarget=run("relatedVerses(1)[0].verse");
+run("openNetworkVerse(1,"+verseTarget+")");
+assert.equal(run('activeTab'),'reader');
+assert.equal(run('learnerModel(profile.events).networkVerseVisits'),1);
+assert.ok(run('validateProfile(profile)'));
+assert.equal(run("validateProfile({...profile,events:[{...profile.events.find(e=>e.type==='network_occurrence_opened'),relationKey:'invalid'}]})"),false);
+run("showLetter('ב')");
+assert.match(map.letterInfo.textContent,/Find this letter in Genesis/);
+run("stepTo('01Nvk',6)");
+assert.match(map.wordContent.textContent,/Explore this selected root/);
+assert.match(map.wordContent.textContent,/Find this morphology code/);
+console.log('PASS v0.5: six source-backed relation types / canonical ordering / paginated results / no passive recording / text-only navigation / malformed relation rejection / explicit visit memory / Alphabet and Word Explorer shortcuts');
