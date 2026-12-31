@@ -1,8 +1,8 @@
 # Hebrew Reading Lab
 
-Biblical Hebrew reading with progressive English-only assistance. Genesis 1:1–31 (434 source word occurrences). Version 0.4.0.
+Biblical Hebrew reading with progressive English-only assistance. Genesis 1:1–31 (434 source word occurrences). Version 0.4.1.
 
-Open `index.html` in a browser. Device-local Hebrew speech voices are optional. Reading data stays in browser storage; there are no accounts or paid APIs. English teaching annotations are provisional and not independently scholarly reviewed.
+Open `index.html` in a browser. Alphabet cards show consonant sounds separately from names, with visible pointed-letter contrasts and vowel/reading-mark labels in a simplified modern Israeli convention. Device-local Hebrew speech voices are optional. Reading data stays in browser storage; there are no accounts or paid APIs. English teaching annotations are provisional and not independently scholarly reviewed.
 
 ## Attribution
 

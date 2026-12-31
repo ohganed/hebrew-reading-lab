@@ -118,3 +118,21 @@ assert.equal(run("currentOffer"),null);
 assert.match(map.suggestionView.textContent,/not displayed/);
 context.localStorage.setItem=(k,v)=>saved.set(k,v);
 console.log('PASS v0.4: unknown schema rejection and no phantom offer after persistence failure');
+// v0.4.1: visible sound labels are distinct from letter names and preserve event behavior.
+assert.equal(map.letters.children.length,27);
+assert.equal(map.vowels.children.length,15);
+for(const card of [...map.letters.children,...map.vowels.children]){
+ assert.ok(card.children.some(x=>x.className==='letterName'&&x.textContent));
+ assert.ok(card.children.some(x=>x.className==='letterSound'&&x.textContent));
+ assert.match(card.attrs['aria-label'],/sound:/);
+}
+for(const [letter,expected,variant] of [['ב','b / v','בּbבv'],['כ','k / kh','כּkכkh'],['פ','p / f','פּpפf'],['ש','sh / s','שׁshשׂs']]){
+ const card=map.letters.children.find(c=>c.children[0].textContent===letter);
+ assert.equal(card.children.find(x=>x.className==='letterSound').textContent,expected);
+ assert.equal(card.children.find(x=>x.className==='soundPair').textContent,variant);
+}
+assert.equal(map.vowels.children.find(c=>c.children[0].textContent==='בּ').children[2].textContent,'consonant dot');
+run("showLetter('ב')");
+assert.match(map.letterInfo.textContent,/Bet · Sound: b \/ v/);
+assert.match(map.letterInfo.textContent,/dagesh/);
+console.log('PASS v0.4.1: all 27 consonant/form cards and 15 mark cards show separate names and sounds; four visible contrasts and accessible labels');
