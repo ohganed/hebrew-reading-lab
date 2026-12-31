@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Hebrew Reading Lab · Genesis</title>
+<style>
+:root{--paper:#f8f6ef;--surface:#fffdf8;--ink:#211f1a;--muted:#706b60;--line:#dfd9ca;--accent:#316a60;--soft:#e3eee8;--shadow:0 12px 40px #3835220c;--he-size:36px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{color:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:8px 13px}button:hover{border-color:var(--accent)}button[aria-pressed=true],button.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}a{color:var(--accent)}header{max-width:1140px;margin:auto;padding:22px 24px 12px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{display:flex;gap:11px;align-items:center}.mark{font-family:Georgia,serif;background:var(--accent);color:white;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font-size:29px}h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:-.025em}h2{font:500 31px/1.2 Georgia,serif;letter-spacing:-.02em}h3{font-size:17px}.sub,.muted{color:var(--muted);font-size:13px}.nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{border-color:transparent;background:transparent;font-size:14px}.nav button[aria-selected=true]{border-color:var(--line);background:var(--surface);color:var(--accent)}main{max-width:1140px;margin:auto;padding:18px 24px 56px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:var(--shadow);min-width:0}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}.controls button{font-size:13px}.verse{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:15px}.verse:last-child{border-bottom:0}.versehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.versehead button{min-height:36px;font-size:12px;padding:5px 10px}.he{font-family:"Arial Hebrew","Noto Sans Hebrew","Times New Roman",serif;direction:rtl;unicode-bidi:isolate}.words{font-size:var(--he-size);line-height:1.75;text-align:right;direction:rtl}.word{font:inherit;line-height:1.6;border:0;background:transparent;padding:0 3px;min-height:44px;border-radius:7px;vertical-align:baseline;display:inline-block}.word.selected{background:var(--soft);box-shadow:inset 0 -2px var(--accent)}.join{white-space:nowrap;display:inline-block}.punct{font:inherit}.translation{font:17px/1.6 Georgia,serif;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;margin-top:12px}.inspector{position:sticky;top:16px}.wordhero{font-size:52px;text-align:center;line-height:1.65;margin:8px 0}.stepnav{display:flex;gap:5px;margin:14px 0}.stepnav button{flex:1;min-width:0;padding:4px;font-size:12px;min-height:36px}.detail{padding:12px 0;border-top:1px solid var(--line)}.detail .muted{margin-bottom:4px}.detail p{font-size:16px}.detail .latin{font:24px Georgia,serif}.root{font-size:28px}.arrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px}.primary{background:var(--accent);border-color:var(--accent);color:white}.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.fail{color:#b04b3d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px;margin-top:20px}.letter{display:grid;place-items:center;gap:4px;padding:13px 5px}.letter .he{font-size:31px}.letter small{font-size:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}.lex{padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}.lex .he{font-size:28px}.lex button{margin-top:8px;font-size:13px}.notice{background:var(--soft);padding:12px 15px;border-radius:10px;font-size:13px;margin-top:12px}.source{overflow-wrap:anywhere}footer{max-width:1140px;margin:auto;padding:0 24px 24px;color:var(--muted);font-size:12px}.sectiongap{margin-top:18px}label{font-size:13px}.hidden,[hidden]{display:none!important}.letterLine{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;direction:rtl}.letterLine button{font-size:27px}.strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.strip button{font-size:13px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){header{padding:16px 14px 6px}.nav{width:100%;justify-content:space-between}.nav button{flex:1;padding:6px}.layout{grid-template-columns:1fr;gap:14px}main{padding:12px 12px 32px}.panel{padding:17px}.inspector{position:fixed;z-index:5;bottom:0;left:0;right:0;top:auto;max-height:56dvh;overflow:auto;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px #24231a29;padding-bottom:calc(16px + env(safe-area-inset-bottom));display:none}.inspector.open{display:block}.wordhero{font-size:42px;margin:0}.words{font-size:var(--he-size)}body.sheet-open main{padding-bottom:57dvh}h2{font-size:27px}}
+@media(prefers-color-scheme:dark){:root{--paper:#1d211f;--surface:#272d29;--ink:#f2efe5;--muted:#b8b9ad;--line:#444d45;--accent:#9bcdb8;--soft:#35463d;--shadow:none}.primary,.mark{color:#16261f}}
+/* Progressive enhancement: useful initial HTML even when JavaScript is blocked. */
+body:not(.interactive-ready) .js-only{display:none!important}
+body:not(.interactive-ready) #reader{display:block;max-width:840px;margin:auto}
+body.interactive-ready #staticReader{display:none!important}
+.fallback-translation,.static-words{margin-top:10px}
+.fallback-translation summary,.static-words summary,.static-word summary{cursor:pointer;min-height:44px;padding:8px 4px}
+.fallback-grid{display:flex;gap:8px;flex-wrap:wrap;direction:rtl;margin-top:8px;align-items:flex-start}
+.static-word{min-width:74px;border:1px solid var(--line);border-radius:9px;padding:0 9px; background:var(--surface)}
+.static-word summary{font-size:24px}
+.static-word[open]{flex:1 1 100%;padding:0 12px 12px}
+.fallback-detail{direction:ltr;text-align:left}
+.fallback-detail summary{font-size:14px}
+.fallback-detail .latin{font-size:21px}
+</style></head>
+<body><header><div class="brand"><div class="mark" aria-hidden="true">א</div><div><h1>Hebrew Reading Lab</h1><div class="sub">Read the text. Follow your curiosity.</div></div></div><nav class="nav js-only" aria-label="Sections" role="tablist"><button role="tab" data-tab="reader" aria-selected="true">Reader</button><button role="tab" data-tab="alphabet" aria-selected="false">Alphabet</button><button role="tab" data-tab="garden" aria-selected="false">Garden</button><button role="tab" data-tab="about" aria-selected="false">Sources &amp; data</button></nav></header>
+<main><section id="reader" role="tabpanel" class="layout"><article class="panel"><div class="eyebrow">Genesis 1:1–5</div><div class="topline"><h2>In the beginning</h2><button class="js-only" id="endSession">End reading</button></div><div class="controls js-only"><button id="toggleEnglish" aria-pressed="false">English rendering</button><button id="toggleAccents" aria-pressed="true">Cantillation</button><button id="smaller" aria-label="Smaller Hebrew text">A−</button><button id="larger" aria-label="Larger Hebrew text">A+</button></div><p class="status js-only" id="readerStatus" role="status">Tap any word for sound, then tap again for more detail.</p><div id="staticReader"><div class="notice" id="startupNotice" role="status"><strong>Reading mode</strong><br>All Hebrew text is available below. If this preview cannot run scripts, open “Explore the words” for English reading aids. Audio, automatic tap stages and saved history require the interactive browser mode.</div><section class="verse static-verse"><div class="versehead"><span class="muted">1:1</span></div><div class="words he" lang="he" dir="rtl">בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃</div><details class="fallback-translation"><summary>English rendering</summary><p class="translation">In the beginning God created the heavens and the earth.</p></details><details class="static-words"><summary>Explore the words</summary><div class="fallback-grid"><details class="static-word"><summary><span class="he" lang="he" dir="rtl">בְּרֵאשִׁ֖ית</span></summary><div class="fallback-detail"><p class="latin">bereshit</p><p>in the beginning</p><details><summary>Grammar and lexical details</summary><p>The opening phrase has more than one proposed syntactic interpretation; compare &#x27;in the beginning&#x27; and a temporal dependent clause.</p><p class="muted">Lemma: b/7225 · Morphology: HR/Ncfsa</p><p>Lexical sense range: beginning, first part</p><p>Root: <span lang="he" dir="rtl">ראש</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">בָּרָ֣א</span></summary><div class="fallback-detail"><p class="latin">bara</p><p>created</p><details><summary>Grammar and lexical details</summary><p>Qal suffix conjugation, third masculine singular. In context, the predicate precedes its subject.</p><p class="muted">Lemma: 1254 a · Morphology: HVqp3ms</p><p>Lexical sense range: create</p><p>Root: <span lang="he" dir="rtl">ברא</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֱלֹהִ֑ים</span></summary><div class="fallback-detail"><p class="latin">elohim</p><p>God</p><details><summary>Grammar and lexical details</summary><p>Morphologically plural; here the singular verb supports the singular reading God.</p><p class="muted">Lemma: 430 · Morphology: HNcmpa</p><p>Lexical sense range: God, god(s)</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֵ֥ת</span></summary><div class="fallback-detail"><p class="latin">et</p><p>direct object marker</p><details><summary>Grammar and lexical details</summary><p>Marks a definite direct object; normally untranslated.</p><p class="muted">Lemma: 853 · Morphology: HTo</p><p>Lexical sense range: direct object marker</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">הַשָּׁמַ֖יִם</span></summary><div class="fallback-detail"><p class="latin">hashamayim</p><p>the heavens</p><details><summary>Grammar and lexical details</summary><p>The article marks definiteness; the noun has a plural form.</p><p class="muted">Lemma: d/8064 · Morphology: HTd/Ncmpa</p><p>Lexical sense range: heavens, sky</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וְאֵ֥ת</span></summary><div class="fallback-detail"><p class="latin">ve&#x27;et</p><p>and + direct object marker</p><details><summary>Grammar and lexical details</summary><p>The conjunction joins the two marked objects.</p><p class="muted">Lemma: c/853 · Morphology: HC/To</p><p>Lexical sense range: direct object marker</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">הָאָֽרֶץ</span></summary><div class="fallback-detail"><p class="latin">ha&#x27;aretz</p><p>the earth</p><details><summary>Grammar and lexical details</summary><p>The second definite direct object.</p><p class="muted">Lemma: d/776 · Morphology: HTd/Ncbsa</p><p>Lexical sense range: earth, land</p></details></div></details></div></details></section><section class="verse static-verse"><div class="versehead"><span class="muted">1:2</span></div><div class="words he" lang="he" dir="rtl">וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֨הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃</div><details class="fallback-translation"><summary>English rendering</summary><p class="translation">Now the earth was formless and empty, and darkness was over the surface of the deep, and the spirit / wind of God was hovering over the surface of the waters.</p></details><details class="static-words"><summary>Explore the words</summary><div class="fallback-grid"><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וְהָאָ֗רֶץ</span></summary><div class="fallback-detail"><p class="latin">veha&#x27;aretz</p><p>and the earth</p><details><summary>Grammar and lexical details</summary><p>The clause begins with a subject after the conjunction, rather than a narrative verb.</p><p class="muted">Lemma: c/d/776 · Morphology: HC/Td/Ncbsa</p><p>Lexical sense range: earth, land</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">הָיְתָ֥ה</span></summary><div class="fallback-detail"><p class="latin">hayetah</p><p>was</p><details><summary>Grammar and lexical details</summary><p>Qal suffix conjugation, third feminine singular, agreeing with earth.</p><p class="muted">Lemma: 1961 · Morphology: HVqp3fs</p><p>Lexical sense range: be, become</p><p>Root: <span lang="he" dir="rtl">היה</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">תֹ֨הוּ֙</span></summary><div class="fallback-detail"><p class="latin">tohu</p><p>formless / waste</p><details><summary>Grammar and lexical details</summary><p>Part of the paired expression tohu vavohu.</p><p class="muted">Lemma: 8414 · Morphology: HNcmsa</p><p>Lexical sense range: waste, emptiness</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וָבֹ֔הוּ</span></summary><div class="fallback-detail"><p class="latin">vavohu</p><p>and void</p><details><summary>Grammar and lexical details</summary><p>Paired with tohu; English renderings vary.</p><p class="muted">Lemma: c/922 · Morphology: HC/Ncmsa</p><p>Lexical sense range: emptiness</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וְחֹ֖שֶׁךְ</span></summary><div class="fallback-detail"><p class="latin">vechoshekh</p><p>and darkness</p><details><summary>Grammar and lexical details</summary><p>Introduces the next descriptive clause.</p><p class="muted">Lemma: c/2822 · Morphology: HC/Ncmsa</p><p>Lexical sense range: darkness</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">עַל</span></summary><div class="fallback-detail"><p class="latin">al</p><p>over</p><details><summary>Grammar and lexical details</summary><p>Preposition governing the following phrase.</p><p class="muted">Lemma: 5921 a · Morphology: HR</p><p>Lexical sense range: on, over, upon</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">פְּנֵ֣י</span></summary><div class="fallback-detail"><p class="latin">penei</p><p>the surface of</p><details><summary>Grammar and lexical details</summary><p>Construct plural in the expression &#x27;surface of&#x27;.</p><p class="muted">Lemma: 6440 · Morphology: HNcbpc</p><p>Lexical sense range: face, surface</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">תְה֑וֹם</span></summary><div class="fallback-detail"><p class="latin">tehom</p><p>the deep</p><details><summary>Grammar and lexical details</summary><p>A noun denoting the deep; the English article is supplied by context.</p><p class="muted">Lemma: 8415 · Morphology: HNcbsa</p><p>Lexical sense range: deep, abyss</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וְר֣וּחַ</span></summary><div class="fallback-detail"><p class="latin">veruach</p><p>and the spirit / wind of</p><details><summary>Grammar and lexical details</summary><p>Construct noun; multiple interpretations of the following phrase are possible.</p><p class="muted">Lemma: c/7307 · Morphology: HC/Ncbsc</p><p>Lexical sense range: wind, breath, spirit</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֱלֹהִ֔ים</span></summary><div class="fallback-detail"><p class="latin">elohim</p><p>God</p><details><summary>Grammar and lexical details</summary><p>Completes the preceding construct phrase; the phrase is interpreted in different ways.</p><p class="muted">Lemma: 430 · Morphology: HNcmpa</p><p>Lexical sense range: God, god(s)</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">מְרַחֶ֖פֶת</span></summary><div class="fallback-detail"><p class="latin">merachefet</p><p>hovering</p><details><summary>Grammar and lexical details</summary><p>Piel active participle, feminine singular, agreeing with ruach.</p><p class="muted">Lemma: 7363 b · Morphology: HVprfsa</p><p>Lexical sense range: hover, flutter</p><p>Root: <span lang="he" dir="rtl">רחף</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">עַל</span></summary><div class="fallback-detail"><p class="latin">al</p><p>over</p><details><summary>Grammar and lexical details</summary><p>Preposition introducing the surface phrase.</p><p class="muted">Lemma: 5921 a · Morphology: HR</p><p>Lexical sense range: on, over, upon</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">פְּנֵ֥י</span></summary><div class="fallback-detail"><p class="latin">penei</p><p>the surface of</p><details><summary>Grammar and lexical details</summary><p>Construct form linked to the following noun.</p><p class="muted">Lemma: 6440 · Morphology: HNcbpc</p><p>Lexical sense range: face, surface</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">הַמָּֽיִם</span></summary><div class="fallback-detail"><p class="latin">hamayim</p><p>the waters</p><details><summary>Grammar and lexical details</summary><p>Definite noun with plural morphology.</p><p class="muted">Lemma: d/4325 · Morphology: HTd/Ncmpa</p><p>Lexical sense range: water</p></details></div></details></div></details></section><section class="verse static-verse"><div class="versehead"><span class="muted">1:3</span></div><div class="words he" lang="he" dir="rtl">וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃</div><details class="fallback-translation"><summary>English rendering</summary><p class="translation">And God said, &#x27;Let there be light,&#x27; and there was light.</p></details><details class="static-words"><summary>Explore the words</summary><div class="fallback-grid"><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וַיֹּ֥אמֶר</span></summary><div class="fallback-detail"><p class="latin">vayomer</p><p>and he said</p><details><summary>Grammar and lexical details</summary><p>Wayyiqtol, Qal, third masculine singular; advances the narrative.</p><p class="muted">Lemma: c/559 · Morphology: HC/Vqw3ms</p><p>Lexical sense range: say</p><p>Root: <span lang="he" dir="rtl">אמר</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֱלֹהִ֖ים</span></summary><div class="fallback-detail"><p class="latin">elohim</p><p>God</p><details><summary>Grammar and lexical details</summary><p>Subject of the preceding singular verb.</p><p class="muted">Lemma: 430 · Morphology: HNcmpa</p><p>Lexical sense range: God, god(s)</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">יְהִ֣י</span></summary><div class="fallback-detail"><p class="latin">yehi</p><p>let there be</p><details><summary>Grammar and lexical details</summary><p>Qal jussive, third masculine singular; expresses a desired state.</p><p class="muted">Lemma: 1961 · Morphology: HVqj3ms</p><p>Lexical sense range: be, become</p><p>Root: <span lang="he" dir="rtl">היה</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">א֑וֹר</span></summary><div class="fallback-detail"><p class="latin">or</p><p>light</p><details><summary>Grammar and lexical details</summary><p>Subject of the jussive clause.</p><p class="muted">Lemma: 216 · Morphology: HNcbsa</p><p>Lexical sense range: light</p><p>Root: <span lang="he" dir="rtl">אור</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וַֽיְהִי</span></summary><div class="fallback-detail"><p class="latin">vayehi</p><p>and there was</p><details><summary>Grammar and lexical details</summary><p>Narrative wayyiqtol; the resulting state follows.</p><p class="muted">Lemma: c/1961 · Morphology: HC/Vqw3ms</p><p>Lexical sense range: be, become</p><p>Root: <span lang="he" dir="rtl">היה</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֽוֹר</span></summary><div class="fallback-detail"><p class="latin">or</p><p>light</p><details><summary>Grammar and lexical details</summary><p>The same lemma occurs twice in this verse.</p><p class="muted">Lemma: 216 · Morphology: HNcbsa</p><p>Lexical sense range: light</p><p>Root: <span lang="he" dir="rtl">אור</span></p></details></div></details></div></details></section><section class="verse static-verse"><div class="versehead"><span class="muted">1:4</span></div><div class="words he" lang="he" dir="rtl">וַיַּ֧רְא אֱלֹהִ֛ים אֶת־הָא֖וֹר כִּי־ט֑וֹב וַיַּבְדֵּ֣ל אֱלֹהִ֔ים בֵּ֥ין הָא֖וֹר וּבֵ֥ין הַחֹֽשֶׁךְ׃</div><details class="fallback-translation"><summary>English rendering</summary><p class="translation">And God saw that the light was good, and God separated the light from the darkness.</p></details><details class="static-words"><summary>Explore the words</summary><div class="fallback-grid"><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וַיַּ֧רְא</span></summary><div class="fallback-detail"><p class="latin">vayar</p><p>and he saw</p><details><summary>Grammar and lexical details</summary><p>Short wayyiqtol form from the root resh-aleph-he.</p><p class="muted">Lemma: c/7200 · Morphology: HC/Vqw3ms</p><p>Lexical sense range: see</p><p>Root: <span lang="he" dir="rtl">ראה</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֱלֹהִ֛ים</span></summary><div class="fallback-detail"><p class="latin">elohim</p><p>God</p><details><summary>Grammar and lexical details</summary><p>Subject of the singular verb.</p><p class="muted">Lemma: 430 · Morphology: HNcmpa</p><p>Lexical sense range: God, god(s)</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֶת</span></summary><div class="fallback-detail"><p class="latin">et</p><p>direct object marker</p><details><summary>Grammar and lexical details</summary><p>Attached by maqqef to the next word.</p><p class="muted">Lemma: 853 · Morphology: HTo</p><p>Lexical sense range: direct object marker</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">הָא֖וֹר</span></summary><div class="fallback-detail"><p class="latin">ha&#x27;or</p><p>the light</p><details><summary>Grammar and lexical details</summary><p>Definite direct object.</p><p class="muted">Lemma: d/216 · Morphology: HTd/Ncbsa</p><p>Lexical sense range: light</p><p>Root: <span lang="he" dir="rtl">אור</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">כִּי</span></summary><div class="fallback-detail"><p class="latin">ki</p><p>that</p><details><summary>Grammar and lexical details</summary><p>Here introduces what God saw; the conjunction can have other functions.</p><p class="muted">Lemma: 3588 a · Morphology: HC</p><p>Lexical sense range: that, because, for</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">ט֑וֹב</span></summary><div class="fallback-detail"><p class="latin">tov</p><p>good</p><details><summary>Grammar and lexical details</summary><p>Masculine singular adjective; predicate describing the light.</p><p class="muted">Lemma: 2896 a · Morphology: HAamsa</p><p>Lexical sense range: good</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וַיַּבְדֵּ֣ל</span></summary><div class="fallback-detail"><p class="latin">vayavdel</p><p>and he separated</p><details><summary>Grammar and lexical details</summary><p>Hiphil wayyiqtol, third masculine singular; causative stem.</p><p class="muted">Lemma: c/914 · Morphology: HC/Vhw3ms</p><p>Lexical sense range: separate</p><p>Root: <span lang="he" dir="rtl">בדל</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֱלֹהִ֔ים</span></summary><div class="fallback-detail"><p class="latin">elohim</p><p>God</p><details><summary>Grammar and lexical details</summary><p>Subject of the preceding verb.</p><p class="muted">Lemma: 430 · Morphology: HNcmpa</p><p>Lexical sense range: God, god(s)</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">בֵּ֥ין</span></summary><div class="fallback-detail"><p class="latin">bein</p><p>between</p><details><summary>Grammar and lexical details</summary><p>First member of a paired prepositional construction.</p><p class="muted">Lemma: 996 · Morphology: HR</p><p>Lexical sense range: between</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">הָא֖וֹר</span></summary><div class="fallback-detail"><p class="latin">ha&#x27;or</p><p>the light</p><details><summary>Grammar and lexical details</summary><p>First member of the contrast.</p><p class="muted">Lemma: d/216 · Morphology: HTd/Ncbsa</p><p>Lexical sense range: light</p><p>Root: <span lang="he" dir="rtl">אור</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וּבֵ֥ין</span></summary><div class="fallback-detail"><p class="latin">uvein</p><p>and between</p><details><summary>Grammar and lexical details</summary><p>Second occurrence of bein, joined by a conjunction.</p><p class="muted">Lemma: c/996 · Morphology: HC/R</p><p>Lexical sense range: between</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">הַחֹֽשֶׁךְ</span></summary><div class="fallback-detail"><p class="latin">hachoshekh</p><p>the darkness</p><details><summary>Grammar and lexical details</summary><p>Second member of the contrast.</p><p class="muted">Lemma: d/2822 · Morphology: HTd/Ncmsa</p><p>Lexical sense range: darkness</p></details></div></details></div></details></section><section class="verse static-verse"><div class="versehead"><span class="muted">1:5</span></div><div class="words he" lang="he" dir="rtl">וַיִּקְרָ֨א אֱלֹהִ֤ים ׀ לָאוֹר֙ י֔וֹם וְלַחֹ֖שֶׁךְ קָ֣רָא לָ֑יְלָה וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם אֶחָֽד׃ פ</div><details class="fallback-translation"><summary>English rendering</summary><p class="translation">And God called the light Day, and the darkness he called Night. And there was evening, and there was morning: one day.</p></details><details class="static-words"><summary>Explore the words</summary><div class="fallback-grid"><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וַיִּקְרָ֨א</span></summary><div class="fallback-detail"><p class="latin">vayikra</p><p>and he called</p><details><summary>Grammar and lexical details</summary><p>Qal wayyiqtol; naming construction.</p><p class="muted">Lemma: c/7121 · Morphology: HC/Vqw3ms</p><p>Lexical sense range: call, name</p><p>Root: <span lang="he" dir="rtl">קרא</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֱלֹהִ֤ים</span></summary><div class="fallback-detail"><p class="latin">elohim</p><p>God</p><details><summary>Grammar and lexical details</summary><p>Subject; the following paseq is a textual divider.</p><p class="muted">Lemma: 430 · Morphology: HNcmpa</p><p>Lexical sense range: God, god(s)</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">לָאוֹר֙</span></summary><div class="fallback-detail"><p class="latin">la&#x27;or</p><p>the light (as the thing named)</p><details><summary>Grammar and lexical details</summary><p>Preposition with the definite article; the verb names the light.</p><p class="muted">Lemma: l/216 · Morphology: HRd/Ncbsa</p><p>Lexical sense range: light</p><p>Root: <span lang="he" dir="rtl">אור</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">י֔וֹם</span></summary><div class="fallback-detail"><p class="latin">yom</p><p>day</p><details><summary>Grammar and lexical details</summary><p>Name assigned to the light.</p><p class="muted">Lemma: 3117 · Morphology: HNcmsa</p><p>Lexical sense range: day</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וְלַחֹ֖שֶׁךְ</span></summary><div class="fallback-detail"><p class="latin">velachoshekh</p><p>and the darkness (as the thing named)</p><details><summary>Grammar and lexical details</summary><p>Conjunction plus preposition with article; contrasts with the light.</p><p class="muted">Lemma: c/l/2822 · Morphology: HC/Rd/Ncmsa</p><p>Lexical sense range: darkness</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">קָ֣רָא</span></summary><div class="fallback-detail"><p class="latin">kara</p><p>he called</p><details><summary>Grammar and lexical details</summary><p>Qal suffix conjugation; the same lemma as vayikra.</p><p class="muted">Lemma: 7121 · Morphology: HVqp3ms</p><p>Lexical sense range: call, name</p><p>Root: <span lang="he" dir="rtl">קרא</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">לָ֑יְלָה</span></summary><div class="fallback-detail"><p class="latin">laylah</p><p>night</p><details><summary>Grammar and lexical details</summary><p>Name assigned to the darkness.</p><p class="muted">Lemma: 3915 · Morphology: HNcmsa</p><p>Lexical sense range: night</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וַֽיְהִי</span></summary><div class="fallback-detail"><p class="latin">vayehi</p><p>and there was</p><details><summary>Grammar and lexical details</summary><p>Narrative wayyiqtol.</p><p class="muted">Lemma: c/1961 · Morphology: HC/Vqw3ms</p><p>Lexical sense range: be, become</p><p>Root: <span lang="he" dir="rtl">היה</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">עֶ֥רֶב</span></summary><div class="fallback-detail"><p class="latin">erev</p><p>evening</p><details><summary>Grammar and lexical details</summary><p>The first temporal noun in the paired formula.</p><p class="muted">Lemma: 6153 · Morphology: HNcmsa</p><p>Lexical sense range: evening</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">וַֽיְהִי</span></summary><div class="fallback-detail"><p class="latin">vayehi</p><p>and there was</p><details><summary>Grammar and lexical details</summary><p>Repeats the narrative formula.</p><p class="muted">Lemma: c/1961 · Morphology: HC/Vqw3ms</p><p>Lexical sense range: be, become</p><p>Root: <span lang="he" dir="rtl">היה</span></p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">בֹ֖קֶר</span></summary><div class="fallback-detail"><p class="latin">voker</p><p>morning</p><details><summary>Grammar and lexical details</summary><p>The second temporal noun in the paired formula; initial bet is pronounced v after the joined preceding form in this reading convention.</p><p class="muted">Lemma: 1242 · Morphology: HNcmsa</p><p>Lexical sense range: morning</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">י֥וֹם</span></summary><div class="fallback-detail"><p class="latin">yom</p><p>day</p><details><summary>Grammar and lexical details</summary><p>Noun modified by the following numeral.</p><p class="muted">Lemma: 3117 · Morphology: HNcmsa</p><p>Lexical sense range: day</p></details></div></details><details class="static-word"><summary><span class="he" lang="he" dir="rtl">אֶחָֽד</span></summary><div class="fallback-detail"><p class="latin">echad</p><p>one</p><details><summary>Grammar and lexical details</summary><p>Cardinal numeral, masculine singular; literally &#x27;day one&#x27;.</p><p class="muted">Lemma: 259 · Morphology: HAcmsa</p><p>Lexical sense range: one</p></details></div></details></div></details></section><p class="muted sectiongap">Text: Westminster Leningrad Codex via Open Scriptures Hebrew Bible (public domain); lemma and morphology: CC BY 4.0. Original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">https://github.com/openscriptures/morphhb</a>. English teaching notes are provisional.</p></div><div id="verses" hidden></div></article><aside id="inspector" class="panel inspector js-only" aria-label="Word explorer"><div class="topline"><div class="eyebrow" id="wordRef">Word explorer</div><button id="closeInspector" aria-label="Close word explorer">Close</button></div><div id="wordContent"><p class="muted sectiongap">Choose a word in the Hebrew text. Each tap reveals one more layer.</p></div></aside></section>
+<section id="alphabet" role="tabpanel" hidden class="panel"><div class="eyebrow">Letter explorer</div><h2>Meet the alphabet</h2><p class="muted sectiongap">Hebrew is read from right to left. Letter names are not always the sounds in a word.</p><div id="letters" class="grid"></div><div id="letterInfo" class="notice" aria-live="polite">Choose a letter to see its name and a simplified sound note.</div><h3 class="sectiongap">Vowel and reading marks</h3><div id="vowels" class="grid"></div><div id="vowelInfo" class="notice" aria-live="polite">Choose a mark. The carrier letter is only an example.</div></section>
+<section id="garden" role="tabpanel" hidden class="panel"><div class="eyebrow">Knowledge garden</div><h2>Words you have met</h2><p class="muted sectiongap">A record of words you opened, not a measure of mastery. Related occurrences stay in the original reading order.</p><div id="gardenItems" class="cards"></div></section>
+<section id="about" role="tabpanel" hidden class="panel"><h2>Sources &amp; data</h2><p class="sectiongap">Hebrew text: Westminster Leningrad Codex, through Open Scriptures Hebrew Bible (OSHB), public-domain text. Lemma and morphology annotations: CC BY 4.0. Original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">https://github.com/openscriptures/morphhb</a>.</p><p class="muted sectiongap source">Fixed source: <a href="https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Gen.xml">Gen.xml · db6c5c9</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. OSIS words are displayed without segmentation slashes; punctuation and consonant/vowel marks are preserved. The cantillation toggle hides accent marks only. English renderings, learner transliteration, roots and explanations are original teaching annotations, not independently scholarly reviewed.</p><p class="sectiongap">Audio uses an available local device Hebrew voice only. This is a modern reading approximation, not reconstructed Biblical pronunciation. A voice may be unavailable on your device. No remote speech API is used. When reading the text without accents, vowels remain visible.</p><h3 class="sectiongap">Learning data</h3><p class="muted">Local browser storage only. No account, grading, streaks, or automatic adaptation. The event journal records token IDs and the assistance you request, not typed text. End reading makes a quiet session summary; your reading order never changes. Storage errors are reported. No automatic history trimming.</p><div class="controls"><button id="exportData">Export learning JSON</button><button id="clearData">Clear learning history</button></div><p id="dataStatus" class="status" role="status"></p><div id="audit" class="notice"></div></section></main><footer>Hebrew Reading Lab · v0.1.1 · Genesis 1:1–5 · English support only</footer>
+<script>
+'use strict';
+const DATA=[
+  {
+    "verse": 1,
+    "parts": [
+      {
+        "id": "01xeN",
+        "lemma": "b/7225",
+        "morph": "HR/Ncfsa",
+        "raw": "בְּ/רֵאשִׁ֖ית",
+        "surface": "בְּרֵאשִׁ֖ית",
+        "latin": "bereshit",
+        "gloss": "in the beginning",
+        "dictionary": "beginning, first part",
+        "root": "ראש",
+        "note": "The opening phrase has more than one proposed syntactic interpretation; compare 'in the beginning' and a temporal dependent clause."
+      },
+      {
+        "id": "01Nvk",
+        "lemma": "1254 a",
+        "morph": "HVqp3ms",
+        "raw": "בָּרָ֣א",
+        "surface": "בָּרָ֣א",
+        "latin": "bara",
+        "gloss": "created",
+        "dictionary": "create",
+        "root": "ברא",
+        "note": "Qal suffix conjugation, third masculine singular. In context, the predicate precedes its subject."
+      },
+      {
+        "id": "01TyA",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "raw": "אֱלֹהִ֑ים",
+        "surface": "אֱלֹהִ֑ים",
+        "latin": "elohim",
+        "gloss": "God",
+        "dictionary": "God, god(s)",
+        "root": null,
+        "note": "Morphologically plural; here the singular verb supports the singular reading God."
+      },
+      {
+        "id": "01vuQ",
+        "lemma": "853",
+        "morph": "HTo",
+        "raw": "אֵ֥ת",
+        "surface": "אֵ֥ת",
+        "latin": "et",
+        "gloss": "direct object marker",
+        "dictionary": "direct object marker",
+        "root": null,
+        "note": "Marks a definite direct object; normally untranslated."
+      },
+      {
+        "id": "01TSc",
+        "lemma": "d/8064",
+        "morph": "HTd/Ncmpa",
+        "raw": "הַ/שָּׁמַ֖יִם",
+        "surface": "הַשָּׁמַ֖יִם",
+        "latin": "hashamayim",
+        "gloss": "the heavens",
+        "dictionary": "heavens, sky",
+        "root": null,
+        "note": "The article marks definiteness; the noun has a plural form."
+      },
+      {
+        "id": "01k5P",
+        "lemma": "c/853",
+        "morph": "HC/To",
+        "raw": "וְ/אֵ֥ת",
+        "surface": "וְאֵ֥ת",
+        "latin": "ve'et",
+        "gloss": "and + direct object marker",
+        "dictionary": "direct object marker",
+        "root": null,
+        "note": "The conjunction joins the two marked objects."
+      },
+      {
+        "id": "01nPh",
+        "lemma": "d/776",
+        "morph": "HTd/Ncbsa",
+        "raw": "הָ/אָֽרֶץ",
+        "surface": "הָאָֽרֶץ",
+        "latin": "ha'aretz",
+        "gloss": "the earth",
+        "dictionary": "earth, land",
+        "root": null,
+        "note": "The second definite direct object."
+      },
+      {
+        "type": "x-sof-pasuq",
+        "surface": "׃"
+      }
+    ],
+    "translation": "In the beginning God created the heavens and the earth."
+  },
+  {
+    "verse": 2,
+    "parts": [
+      {
+        "id": "01LN3",
+        "lemma": "c/d/776",
+        "morph": "HC/Td/Ncbsa",
+        "raw": "וְ/הָ/אָ֗רֶץ",
+        "surface": "וְהָאָ֗רֶץ",
+        "latin": "veha'aretz",
+        "gloss": "and the earth",
+        "dictionary": "earth, land",
+        "root": null,
+        "note": "The clause begins with a subject after the conjunction, rather than a narrative verb."
+      },
+      {
+        "id": "01Qzf",
+        "lemma": "1961",
+        "morph": "HVqp3fs",
+        "raw": "הָיְתָ֥ה",
+        "surface": "הָיְתָ֥ה",
+        "latin": "hayetah",
+        "gloss": "was",
+        "dictionary": "be, become",
+        "root": "היה",
+        "note": "Qal suffix conjugation, third feminine singular, agreeing with earth."
+      },
+      {
+        "id": "01aPd",
+        "lemma": "8414",
+        "morph": "HNcmsa",
+        "raw": "תֹ֨הוּ֙",
+        "surface": "תֹ֨הוּ֙",
+        "latin": "tohu",
+        "gloss": "formless / waste",
+        "dictionary": "waste, emptiness",
+        "root": null,
+        "note": "Part of the paired expression tohu vavohu."
+      },
+      {
+        "id": "01eYX",
+        "lemma": "c/922",
+        "morph": "HC/Ncmsa",
+        "raw": "וָ/בֹ֔הוּ",
+        "surface": "וָבֹ֔הוּ",
+        "latin": "vavohu",
+        "gloss": "and void",
+        "dictionary": "emptiness",
+        "root": null,
+        "note": "Paired with tohu; English renderings vary."
+      },
+      {
+        "id": "01C5U",
+        "lemma": "c/2822",
+        "morph": "HC/Ncmsa",
+        "raw": "וְ/חֹ֖שֶׁךְ",
+        "surface": "וְחֹ֖שֶׁךְ",
+        "latin": "vechoshekh",
+        "gloss": "and darkness",
+        "dictionary": "darkness",
+        "root": null,
+        "note": "Introduces the next descriptive clause."
+      },
+      {
+        "id": "01qNN",
+        "lemma": "5921 a",
+        "morph": "HR",
+        "raw": "עַל",
+        "surface": "עַל",
+        "latin": "al",
+        "gloss": "over",
+        "dictionary": "on, over, upon",
+        "root": null,
+        "note": "Preposition governing the following phrase."
+      },
+      {
+        "type": "x-maqqef",
+        "surface": "־"
+      },
+      {
+        "id": "01EVS",
+        "lemma": "6440",
+        "morph": "HNcbpc",
+        "raw": "פְּנֵ֣י",
+        "surface": "פְּנֵ֣י",
+        "latin": "penei",
+        "gloss": "the surface of",
+        "dictionary": "face, surface",
+        "root": null,
+        "note": "Construct plural in the expression 'surface of'."
+      },
+      {
+        "id": "01PB6",
+        "lemma": "8415",
+        "morph": "HNcbsa",
+        "raw": "תְה֑וֹם",
+        "surface": "תְה֑וֹם",
+        "latin": "tehom",
+        "gloss": "the deep",
+        "dictionary": "deep, abyss",
+        "root": null,
+        "note": "A noun denoting the deep; the English article is supplied by context."
+      },
+      {
+        "id": "0137c",
+        "lemma": "c/7307",
+        "morph": "HC/Ncbsc",
+        "raw": "וְ/ר֣וּחַ",
+        "surface": "וְר֣וּחַ",
+        "latin": "veruach",
+        "gloss": "and the spirit / wind of",
+        "dictionary": "wind, breath, spirit",
+        "root": null,
+        "note": "Construct noun; multiple interpretations of the following phrase are possible."
+      },
+      {
+        "id": "01x9c",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "raw": "אֱלֹהִ֔ים",
+        "surface": "אֱלֹהִ֔ים",
+        "latin": "elohim",
+        "gloss": "God",
+        "dictionary": "God, god(s)",
+        "root": null,
+        "note": "Completes the preceding construct phrase; the phrase is interpreted in different ways."
+      },
+      {
+        "id": "01yNB",
+        "lemma": "7363 b",
+        "morph": "HVprfsa",
+        "raw": "מְרַחֶ֖פֶת",
+        "surface": "מְרַחֶ֖פֶת",
+        "latin": "merachefet",
+        "gloss": "hovering",
+        "dictionary": "hover, flutter",
+        "root": "רחף",
+        "note": "Piel active participle, feminine singular, agreeing with ruach."
+      },
+      {
+        "id": "0129t",
+        "lemma": "5921 a",
+        "morph": "HR",
+        "raw": "עַל",
+        "surface": "עַל",
+        "latin": "al",
+        "gloss": "over",
+        "dictionary": "on, over, upon",
+        "root": null,
+        "note": "Preposition introducing the surface phrase."
+      },
+      {
+        "type": "x-maqqef",
+        "surface": "־"
+      },
+      {
+        "id": "01KZG",
+        "lemma": "6440",
+        "morph": "HNcbpc",
+        "raw": "פְּנֵ֥י",
+        "surface": "פְּנֵ֥י",
+        "latin": "penei",
+        "gloss": "the surface of",
+        "dictionary": "face, surface",
+        "root": null,
+        "note": "Construct form linked to the following noun."
+      },
+      {
+        "id": "01TZE",
+        "lemma": "d/4325",
+        "morph": "HTd/Ncmpa",
+        "raw": "הַ/מָּֽיִם",
+        "surface": "הַמָּֽיִם",
+        "latin": "hamayim",
+        "gloss": "the waters",
+        "dictionary": "water",
+        "root": null,
+        "note": "Definite noun with plural morphology."
+      },
+      {
+        "type": "x-sof-pasuq",
+        "surface": "׃"
+      }
+    ],
+    "translation": "Now the earth was formless and empty, and darkness was over the surface of the deep, and the spirit / wind of God was hovering over the surface of the waters."
+  },
+  {
+    "verse": 3,
+    "parts": [
+      {
+        "id": "01thY",
+        "lemma": "c/559",
+        "morph": "HC/Vqw3ms",
+        "raw": "וַ/יֹּ֥אמֶר",
+        "surface": "וַיֹּ֥אמֶר",
+        "latin": "vayomer",
+        "gloss": "and he said",
+        "dictionary": "say",
+        "root": "אמר",
+        "note": "Wayyiqtol, Qal, third masculine singular; advances the narrative."
+      },
+      {
+        "id": "01JM7",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "raw": "אֱלֹהִ֖ים",
+        "surface": "אֱלֹהִ֖ים",
+        "latin": "elohim",
+        "gloss": "God",
+        "dictionary": "God, god(s)",
+        "root": null,
+        "note": "Subject of the preceding singular verb."
+      },
+      {
+        "id": "01fpo",
+        "lemma": "1961",
+        "morph": "HVqj3ms",
+        "raw": "יְהִ֣י",
+        "surface": "יְהִ֣י",
+        "latin": "yehi",
+        "gloss": "let there be",
+        "dictionary": "be, become",
+        "root": "היה",
+        "note": "Qal jussive, third masculine singular; expresses a desired state."
+      },
+      {
+        "id": "01W26",
+        "lemma": "216",
+        "morph": "HNcbsa",
+        "raw": "א֑וֹר",
+        "surface": "א֑וֹר",
+        "latin": "or",
+        "gloss": "light",
+        "dictionary": "light",
+        "root": "אור",
+        "note": "Subject of the jussive clause."
+      },
+      {
+        "id": "01yw4",
+        "lemma": "c/1961",
+        "morph": "HC/Vqw3ms",
+        "raw": "וַֽ/יְהִי",
+        "surface": "וַֽיְהִי",
+        "latin": "vayehi",
+        "gloss": "and there was",
+        "dictionary": "be, become",
+        "root": "היה",
+        "note": "Narrative wayyiqtol; the resulting state follows."
+      },
+      {
+        "type": "x-maqqef",
+        "surface": "־"
+      },
+      {
+        "id": "01jbg",
+        "lemma": "216",
+        "morph": "HNcbsa",
+        "raw": "אֽוֹר",
+        "surface": "אֽוֹר",
+        "latin": "or",
+        "gloss": "light",
+        "dictionary": "light",
+        "root": "אור",
+        "note": "The same lemma occurs twice in this verse."
+      },
+      {
+        "type": "x-sof-pasuq",
+        "surface": "׃"
+      }
+    ],
+    "translation": "And God said, 'Let there be light,' and there was light."
+  },
+  {
+    "verse": 4,
+    "parts": [
+      {
+        "id": "01USR",
+        "lemma": "c/7200",
+        "morph": "HC/Vqw3ms",
+        "raw": "וַ/יַּ֧רְא",
+        "surface": "וַיַּ֧רְא",
+        "latin": "vayar",
+        "gloss": "and he saw",
+        "dictionary": "see",
+        "root": "ראה",
+        "note": "Short wayyiqtol form from the root resh-aleph-he."
+      },
+      {
+        "id": "01v6U",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "raw": "אֱלֹהִ֛ים",
+        "surface": "אֱלֹהִ֛ים",
+        "latin": "elohim",
+        "gloss": "God",
+        "dictionary": "God, god(s)",
+        "root": null,
+        "note": "Subject of the singular verb."
+      },
+      {
+        "id": "015SS",
+        "lemma": "853",
+        "morph": "HTo",
+        "raw": "אֶת",
+        "surface": "אֶת",
+        "latin": "et",
+        "gloss": "direct object marker",
+        "dictionary": "direct object marker",
+        "root": null,
+        "note": "Attached by maqqef to the next word."
+      },
+      {
+        "type": "x-maqqef",
+        "surface": "־"
+      },
+      {
+        "id": "01GzE",
+        "lemma": "d/216",
+        "morph": "HTd/Ncbsa",
+        "raw": "הָ/א֖וֹר",
+        "surface": "הָא֖וֹר",
+        "latin": "ha'or",
+        "gloss": "the light",
+        "dictionary": "light",
+        "root": "אור",
+        "note": "Definite direct object."
+      },
+      {
+        "id": "01qCU",
+        "lemma": "3588 a",
+        "morph": "HC",
+        "raw": "כִּי",
+        "surface": "כִּי",
+        "latin": "ki",
+        "gloss": "that",
+        "dictionary": "that, because, for",
+        "root": null,
+        "note": "Here introduces what God saw; the conjunction can have other functions."
+      },
+      {
+        "type": "x-maqqef",
+        "surface": "־"
+      },
+      {
+        "id": "01g2y",
+        "lemma": "2896 a",
+        "morph": "HAamsa",
+        "raw": "ט֑וֹב",
+        "surface": "ט֑וֹב",
+        "latin": "tov",
+        "gloss": "good",
+        "dictionary": "good",
+        "root": null,
+        "note": "Masculine singular adjective; predicate describing the light."
+      },
+      {
+        "id": "01jQb",
+        "lemma": "c/914",
+        "morph": "HC/Vhw3ms",
+        "raw": "וַ/יַּבְדֵּ֣ל",
+        "surface": "וַיַּבְדֵּ֣ל",
+        "latin": "vayavdel",
+        "gloss": "and he separated",
+        "dictionary": "separate",
+        "root": "בדל",
+        "note": "Hiphil wayyiqtol, third masculine singular; causative stem."
+      },
+      {
+        "id": "01794",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "raw": "אֱלֹהִ֔ים",
+        "surface": "אֱלֹהִ֔ים",
+        "latin": "elohim",
+        "gloss": "God",
+        "dictionary": "God, god(s)",
+        "root": null,
+        "note": "Subject of the preceding verb."
+      },
+      {
+        "id": "01CsU",
+        "lemma": "996",
+        "morph": "HR",
+        "raw": "בֵּ֥ין",
+        "surface": "בֵּ֥ין",
+        "latin": "bein",
+        "gloss": "between",
+        "dictionary": "between",
+        "root": null,
+        "note": "First member of a paired prepositional construction."
+      },
+      {
+        "id": "01XR4",
+        "lemma": "d/216",
+        "morph": "HTd/Ncbsa",
+        "raw": "הָ/א֖וֹר",
+        "surface": "הָא֖וֹר",
+        "latin": "ha'or",
+        "gloss": "the light",
+        "dictionary": "light",
+        "root": "אור",
+        "note": "First member of the contrast."
+      },
+      {
+        "id": "01KvS",
+        "lemma": "c/996",
+        "morph": "HC/R",
+        "raw": "וּ/בֵ֥ין",
+        "surface": "וּבֵ֥ין",
+        "latin": "uvein",
+        "gloss": "and between",
+        "dictionary": "between",
+        "root": null,
+        "note": "Second occurrence of bein, joined by a conjunction."
+      },
+      {
+        "id": "01dBc",
+        "lemma": "d/2822",
+        "morph": "HTd/Ncmsa",
+        "raw": "הַ/חֹֽשֶׁךְ",
+        "surface": "הַחֹֽשֶׁךְ",
+        "latin": "hachoshekh",
+        "gloss": "the darkness",
+        "dictionary": "darkness",
+        "root": null,
+        "note": "Second member of the contrast."
+      },
+      {
+        "type": "x-sof-pasuq",
+        "surface": "׃"
+      }
+    ],
+    "translation": "And God saw that the light was good, and God separated the light from the darkness."
+  },
+  {
+    "verse": 5,
+    "parts": [
+      {
+        "id": "01nAB",
+        "lemma": "c/7121",
+        "morph": "HC/Vqw3ms",
+        "raw": "וַ/יִּקְרָ֨א",
+        "surface": "וַיִּקְרָ֨א",
+        "latin": "vayikra",
+        "gloss": "and he called",
+        "dictionary": "call, name",
+        "root": "קרא",
+        "note": "Qal wayyiqtol; naming construction."
+      },
+      {
+        "id": "01kfX",
+        "lemma": "430",
+        "morph": "HNcmpa",
+        "raw": "אֱלֹהִ֤ים",
+        "surface": "אֱלֹהִ֤ים",
+        "latin": "elohim",
+        "gloss": "God",
+        "dictionary": "God, god(s)",
+        "root": null,
+        "note": "Subject; the following paseq is a textual divider."
+      },
+      {
+        "type": "x-paseq",
+        "surface": "׀"
+      },
+      {
+        "id": "01Wkf",
+        "lemma": "l/216",
+        "morph": "HRd/Ncbsa",
+        "raw": "לָ/אוֹר֙",
+        "surface": "לָאוֹר֙",
+        "latin": "la'or",
+        "gloss": "the light (as the thing named)",
+        "dictionary": "light",
+        "root": "אור",
+        "note": "Preposition with the definite article; the verb names the light."
+      },
+      {
+        "id": "01wrL",
+        "lemma": "3117",
+        "morph": "HNcmsa",
+        "raw": "י֔וֹם",
+        "surface": "י֔וֹם",
+        "latin": "yom",
+        "gloss": "day",
+        "dictionary": "day",
+        "root": null,
+        "note": "Name assigned to the light."
+      },
+      {
+        "id": "013TL",
+        "lemma": "c/l/2822",
+        "morph": "HC/Rd/Ncmsa",
+        "raw": "וְ/לַ/חֹ֖שֶׁךְ",
+        "surface": "וְלַחֹ֖שֶׁךְ",
+        "latin": "velachoshekh",
+        "gloss": "and the darkness (as the thing named)",
+        "dictionary": "darkness",
+        "root": null,
+        "note": "Conjunction plus preposition with article; contrasts with the light."
+      },
+      {
+        "id": "01LeN",
+        "lemma": "7121",
+        "morph": "HVqp3ms",
+        "raw": "קָ֣רָא",
+        "surface": "קָ֣רָא",
+        "latin": "kara",
+        "gloss": "he called",
+        "dictionary": "call, name",
+        "root": "קרא",
+        "note": "Qal suffix conjugation; the same lemma as vayikra."
+      },
+      {
+        "id": "01sMn",
+        "lemma": "3915",
+        "morph": "HNcmsa",
+        "raw": "לָ֑יְלָה",
+        "surface": "לָ֑יְלָה",
+        "latin": "laylah",
+        "gloss": "night",
+        "dictionary": "night",
+        "root": null,
+        "note": "Name assigned to the darkness."
+      },
+      {
+        "id": "01Y3z",
+        "lemma": "c/1961",
+        "morph": "HC/Vqw3ms",
+        "raw": "וַֽ/יְהִי",
+        "surface": "וַֽיְהִי",
+        "latin": "vayehi",
+        "gloss": "and there was",
+        "dictionary": "be, become",
+        "root": "היה",
+        "note": "Narrative wayyiqtol."
+      },
+      {
+        "type": "x-maqqef",
+        "surface": "־"
+      },
+      {
+        "id": "01NQN",
+        "lemma": "6153",
+        "morph": "HNcmsa",
+        "raw": "עֶ֥רֶב",
+        "surface": "עֶ֥רֶב",
+        "latin": "erev",
+        "gloss": "evening",
+        "dictionary": "evening",
+        "root": null,
+        "note": "The first temporal noun in the paired formula."
+      },
+      {
+        "id": "01uLf",
+        "lemma": "c/1961",
+        "morph": "HC/Vqw3ms",
+        "raw": "וַֽ/יְהִי",
+        "surface": "וַֽיְהִי",
+        "latin": "vayehi",
+        "gloss": "and there was",
+        "dictionary": "be, become",
+        "root": "היה",
+        "note": "Repeats the narrative formula."
+      },
+      {
+        "type": "x-maqqef",
+        "surface": "־"
+      },
+      {
+        "id": "01kA7",
+        "lemma": "1242",
+        "morph": "HNcmsa",
+        "raw": "בֹ֖קֶר",
+        "surface": "בֹ֖קֶר",
+        "latin": "voker",
+        "gloss": "morning",
+        "dictionary": "morning",
+        "root": null,
+        "note": "The second temporal noun in the paired formula; initial bet is pronounced v after the joined preceding form in this reading convention."
+      },
+      {
+        "id": "013TS",
+        "lemma": "3117",
+        "morph": "HNcmsa",
+        "raw": "י֥וֹם",
+        "surface": "י֥וֹם",
+        "latin": "yom",
+        "gloss": "day",
+        "dictionary": "day",
+        "root": null,
+        "note": "Noun modified by the following numeral."
+      },
+      {
+        "id": "01NFp",
+        "lemma": "259",
+        "morph": "HAcmsa",
+        "raw": "אֶחָֽד",
+        "surface": "אֶחָֽד",
+        "latin": "echad",
+        "gloss": "one",
+        "dictionary": "one",
+        "root": null,
+        "note": "Cardinal numeral, masculine singular; literally 'day one'."
+      },
+      {
+        "type": "x-sof-pasuq",
+        "surface": "׃"
+      },
+      {
+        "type": "x-pe",
+        "surface": "פ"
+      }
+    ],
+    "translation": "And God called the light Day, and the darkness he called Night. And there was evening, and there was morning: one day."
+  }
+];
+const TOKENS=DATA.flatMap(v=>v.parts.filter(p=>p.id).map(p=>({...p,verse:v.verse})));
+const BY_ID=new Map(TOKENS.map(t=>[t.id,t]));
+const KEY='hrl.reader.v0.1',STAGES=['Text','Sound','Reading','Meaning','Grammar','Form','Root','Analysis'];
+function makeId(){try{if(typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')return crypto.randomUUID()}catch(e){}return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+let session=makeId(),profile={events:[],sessions:[],resume:null},pending=[],storageIssue='',selected=null,steps=new Map(),english=false,accents=true,fontsize=36,activeTab='reader',slow=false;
+const $=id=>document.getElementById(id);function el(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!=null)e.textContent=content;return e}
+function readProfile(){try{let raw=localStorage.getItem(KEY);if(raw){let p=JSON.parse(raw);if(!Array.isArray(p.events)||!Array.isArray(p.sessions))throw Error('Invalid saved data');profile=p}}catch(e){storageIssue='Local history could not be read; changes will remain in memory. Export before closing.'}}
+readProfile();
+function save(){if(storageIssue&&storageIssue.includes('could not be read'))return false;try{localStorage.setItem(KEY,JSON.stringify(profile));pending=[];storageIssue='';return true}catch(e){storageIssue='Local storage unavailable or full. Export your learning JSON before closing.';return false}}
+function record(type,t,extra={}){const e={id:makeId(),session,at:new Date().toISOString(),type,tokenId:t?.id??null,verse:t?.verse??null,...extra};profile.events.push(e);pending.push(e);save();dataStatus()}
+function dataStatus(){const msg=storageIssue||'Learning history is stored on this device.';$('dataStatus').textContent=msg;$('dataStatus').classList.toggle('fail',!!storageIssue);if(storageIssue)$('readerStatus').textContent=storageIssue}
+const stripAccent=s=>s.replace(/[\u0591-\u05AF]/g,''); // keep niqqud, dagesh, shin/sin dots
+const display=s=>accents?s:stripAccent(s);
+function localVoice(){try{return speechSynthesis.getVoices().find(v=>/^he(?:-|$)|^iw(?:-|$)/i.test(v.lang)&&v.localService===true)||null}catch(e){return null}}
+let audioMessage='',audioSeq=0;
+function announceAudio(msg){audioMessage=msg;const status=$('audioStatus');if(status)status.textContent=msg;$('readerStatus').textContent=msg}
+function speak(s,t=null,rate=slow?.65:.88){record('audio_requested',t);const v=localVoice();if(!v||!window.SpeechSynthesisUtterance){record('audio_unavailable',t);announceAudio('No local Hebrew voice is available. You can continue reading.');return}
+ const seq=++audioSeq;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(stripAccent(s).replace(/׀/g,' ').replace(/׃/g,'.').replace(/ פ$/,''));u.lang=v.lang;u.voice=v;u.rate=rate;u.onstart=()=>{if(seq===audioSeq){record('audio_started',t);announceAudio('Playing local Hebrew voice.')}};u.onend=()=>{if(seq===audioSeq){record('audio_completed',t);announceAudio('Playback complete.')}};u.onerror=()=>{if(seq===audioSeq){record('audio_failed',t);announceAudio('Audio could not play. Try again or continue reading.')}};speechSynthesis.speak(u);announceAudio('Audio requested · modern Hebrew approximation.')}catch(e){record('audio_failed',t);announceAudio('Audio unavailable.')}} 
+function verseText(v){let out='';v.parts.forEach((p,i)=>{const prev=v.parts[i-1];if(p.id){if(i&&prev.type!=='x-maqqef')out+=' ';out+=p.surface}else if(p.type==='x-maqqef'||p.type==='x-sof-pasuq')out+=p.surface;else if(p.type==='x-paseq'||p.type==='x-pe')out+=' '+p.surface});return out}
+function renderVerses(){const container=$('verses');container.replaceChildren();for(const v of DATA){const section=el('section','verse');section.id='v'+v.verse;const head=el('div','versehead');head.append(el('span','muted','1:'+v.verse));const play=el('button','','Listen to verse');play.onclick=()=>speak(verseText(v));head.append(play);section.append(head);const words=el('div','words he');words.lang='he';words.dir='rtl';function button(p){const b=el('button','word',display(p.surface));b.dataset.token=p.id;b.lang='he';b.dir='rtl';b.setAttribute('aria-label',p.surface+' · open word assistance');b.classList.toggle('selected',selected===p.id);b.onclick=()=>touch(p.id);return b}
+ for(let i=0;i<v.parts.length;i++){const p=v.parts[i];if(p.id){if(v.parts[i+1]?.type==='x-maqqef'){const g=el('span','join');g.append(button(p),el('span','punct',v.parts[i+1].surface),button(v.parts[i+2]));words.append(g,document.createTextNode(' '));i+=2}else{words.append(button(p));if(v.parts[i+1]?.type!=='x-sof-pasuq')words.append(document.createTextNode(' '))}}else{const q=el('span','punct',p.surface);words.append(q,document.createTextNode(' '))}}section.append(words);if(english){const tr=el('p','translation',v.translation);section.append(tr)}container.append(section)}}
+function grammar(t){const p=t.morph.slice(1).split('/').at(-1);if(p.startsWith('V')){const stem={q:'Qal',p:'Piel',h:'Hiphil',n:'Niphal'}[p[1]]||p[1];const form={p:'suffix conjugation',w:'wayyiqtol',j:'jussive',r:'active participle',i:'prefix conjugation'}[p[2]]||p[2];let tail=p.slice(3);return 'Verb · '+stem+' · '+form+' · '+features(tail)}if(p.startsWith('N'))return 'Noun · '+features(p.slice(2));if(p.startsWith('A'))return (p[1]==='c'?'Cardinal numeral':'Adjective')+' · '+features(p.slice(2));if(p==='To')return 'Particle · definite direct object marker';if(p==='R'||p==='Rd')return 'Preposition';if(p==='C')return 'Conjunction';return 'Source morphology: '+t.morph}
+function features(s){const map={'3':'third person','2':'second person','1':'first person',m:'masculine',f:'feminine',b:'common gender',s:'singular',p:'plural',d:'dual',a:'absolute state',c:'construct state'};return [...s].map(x=>map[x]||x).join(' · ')}
+function morph(t){const tags=t.morph.slice(1).split('/');const parts=t.raw.split('/');return parts.map((x,i)=>stripAccent(x)+' — '+({C:'conjunction',R:'preposition',Rd:'preposition with article',Td:'definite article',To:'object marker'}[tags[i]]|| (tags[i]?.startsWith('V')?'verb':tags[i]?.startsWith('N')?'noun':tags[i]?.startsWith('A')?'adjective / numeral':tags[i]||'source segment'))).join(' | ')}
+function stepTo(id,k,play=false){selected=id;steps.set(id,k);const t=BY_ID.get(id);profile.resume={verse:t.verse,tokenId:id};record(k===0?'word_collapsed':['','word_opened','transliteration_revealed','gloss_revealed','grammar_revealed','morphology_revealed','root_opened','analysis_opened'][k],t,{stage:k});renderSelection();renderInspector();if(play&&k===1)speak(t.surface,t)}
+function touch(id){let next=((steps.get(id)||0)+1)%8;stepTo(id,next,next===1)}
+function renderSelection(){document.querySelectorAll('.word').forEach(b=>{b.classList.toggle('selected',b.dataset.token===selected);b.setAttribute('aria-pressed',String(b.dataset.token===selected))})}
+function closeWord(){selected=null;renderSelection();$('inspector').classList.remove('open');document.body.classList.remove('sheet-open');$('wordRef').textContent='Word explorer';$('wordContent').replaceChildren(el('p','muted sectiongap','Choose a word in the Hebrew text. Each tap reveals one more layer.'))}
+function detail(host,label,value,cls){const box=el('div','detail');box.append(el('div','muted',label),el('p',cls||'',value));host.append(box);return box}
+function renderInspector(){if(!selected)return;const t=BY_ID.get(selected),k=steps.get(selected)||0;const host=$('wordContent');host.replaceChildren();$('wordRef').textContent='Genesis 1:'+t.verse+' · '+STAGES[k];const hero=el('button','wordhero word he',display(t.surface));hero.lang='he';hero.dir='rtl';hero.setAttribute('aria-label','Next assistance layer');hero.onclick=()=>touch(t.id);host.append(hero);const nav=el('div','stepnav');STAGES.forEach((name,i)=>{const b=el('button','',i===0?'0':String(i));b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(i===k));b.onclick=()=>stepTo(t.id,i,i===1);nav.append(b)});host.append(nav);if(k>=1){const row=el('div','controls');const replay=el('button','','Replay');replay.onclick=()=>speak(t.surface,t);const pace=el('button','','Slow');pace.setAttribute('aria-pressed',String(slow));pace.onclick=()=>{slow=!slow;pace.setAttribute('aria-pressed',String(slow));speak(t.surface,t)};const letters=el('button','','Letters');letters.onclick=()=>{const b=host.querySelector('.letterLine');if(b){b.hidden=!b.hidden;return}const r=el('div','letterLine');for(const c of t.surface.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g)||[]){const q=el('button','he',display(c));q.lang='he';q.onclick=()=>{changeTab('alphabet');showLetter(c[0])};r.append(q)}row.after(r)};row.append(replay,pace,letters);host.append(row,el('p','status',audioMessage||'Local device voice · modern approximation'));host.lastChild.id='audioStatus'}if(k>=2)detail(host,'Transliteration · learner convention',t.latin,'latin');if(k>=3)detail(host,'Meaning in this passage',t.gloss);if(k>=4)detail(host,'Basic grammar',grammar(t));if(k>=5){detail(host,'Morphological segments',morph(t));detail(host,'Source codes','Lemma '+t.lemma+' · '+t.morph)}if(k>=6){detail(host,'Selected root (when annotated)',t.root||'Not annotated in this prototype. No root is inferred from spelling.',t.root?'he root':'');detail(host,'Lexical sense range',t.dictionary);const same=TOKENS.filter(x=>x.id!==t.id&&lemma(x)===lemma(t));if(same.length){const b=el('div','detail');b.append(el('div','muted','Other occurrences of this lexical ID'));const row=el('div','strip');same.forEach(x=>{const q=el('button','','1:'+x.verse+' · '+x.latin);q.onclick=()=>navigateToken(x.id);row.append(q)});b.append(row);host.append(b)}}if(k>=7){detail(host,'Advanced analysis · teaching annotation',t.note);const b=el('div','detail');b.append(el('div','muted','Letters in this word'));const row=el('div','letterLine');for(const c of t.surface.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g)||[]){const q=el('button','he',display(c));q.lang='he';q.onclick=()=>{changeTab('alphabet');showLetter(c[0])};row.append(q)}b.append(row);host.append(b)}const row=el('div','arrow');const prev=el('button','','Back');prev.disabled=k===0;prev.onclick=()=>stepTo(t.id,k-1);const next=el('button','primary',k===7?'Return to text':'Next · '+STAGES[k+1]);next.onclick=()=>touch(t.id);row.append(prev,next);host.append(row);$('inspector').classList.add('open');document.body.classList.add('sheet-open')}
+function lemma(t){return t.lemma.split('/').at(-1)}
+function navigateToken(id){changeTab('reader');stepTo(id,Math.max(steps.get(id)||0,3));document.querySelector('[data-token="'+id+'"]')?.scrollIntoView({block:'center',behavior:'smooth'})}
+function changeTab(tab){activeTab=tab;for(const k of ['reader','alphabet','garden','about'])$(k).hidden=k!==tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));document.body.classList.toggle('sheet-open',tab==='reader'&&!!selected);if(tab==='garden')renderGarden();if(tab==='about')refreshAudit()}
+const LETTERS=[['א','Aleph','Often a glottal stop or silent in modern speech.'],['ב','Bet','b with dagesh, v without in modern pronunciation.'],['ג','Gimel','g'],['ד','Dalet','d'],['ה','He','h; may serve as a vowel letter at word end.'],['ו','Vav','v; also helps mark o or u.'],['ז','Zayin','z'],['ח','Het','ch, a throaty sound in modern Hebrew.'],['ט','Tet','t'],['י','Yod','y; also a vowel letter.'],['כ','Kaf','k with dagesh, kh without.'],['ל','Lamed','l'],['מ','Mem','m'],['נ','Nun','n'],['ס','Samekh','s'],['ע','Ayin','Historically a pharyngeal consonant; often silent in modern speech.'],['פ','Pe','p with dagesh, f without.'],['צ','Tsadi','ts in modern Hebrew.'],['ק','Qof','k in modern Hebrew.'],['ר','Resh','r; historical and modern realizations differ.'],['ש','Shin / Sin','sh with right dot; s with left dot.'],['ת','Tav','t in modern Hebrew.'],['ך','Final Kaf','Word-final form of kaf.'],['ם','Final Mem','Word-final form of mem.'],['ן','Final Nun','Word-final form of nun.'],['ף','Final Pe','Word-final form of pe.'],['ץ','Final Tsadi','Word-final form of tsadi.']];
+function showLetter(g){const l=LETTERS.find(x=>x[0]===g);if(l)$('letterInfo').textContent=l[0]+' · '+l[1]+' — '+l[2]}
+LETTERS.forEach(l=>{const b=el('button','letter');const h=el('span','he',l[0]);h.lang='he';b.append(h,el('small','',l[1]));b.onclick=()=>showLetter(l[0]);$('letters').append(b)});
+const VOWELS=[['בַ','Patah','a'],['בָ','Qamats','usually a; certain contexts o'],['בֶ','Segol','e'],['בֵ','Tsere','e'],['בִ','Hiriq','i'],['בֹ','Holam','o'],['בֻ','Qubuts','u'],['וּ','Shuruq','u'],['בְ','Sheva','may be silent or a short vowel'],['בּ','Dagesh','a dot; consonant behavior depends on context'],['שׁ','Shin dot','sh'],['שׂ','Sin dot','s'],['אֱ','Hataf segol','reduced e'],['אֲ','Hataf patah','reduced a'],['אֳ','Hataf qamats','reduced o']];
+VOWELS.forEach(l=>{const b=el('button','letter');b.append(el('span','he',l[0]),el('small','',l[1]));b.onclick=()=>{$('vowelInfo').textContent=l[0]+' · '+l[1]+' — '+l[2]};$('vowels').append(b)});
+function renderGarden(){const host=$('gardenItems');host.replaceChildren();const ids=new Set(profile.events.filter(e=>e.type==='word_opened'||e.stage>0).map(e=>e.tokenId));const seen=TOKENS.filter(t=>ids.has(t.id));const groups=new Map();for(const t of seen){const key=lemma(t);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(t)}if(!groups.size){host.append(el('p','muted','Your garden is quiet. Open a word in Reader to begin.'));return}for(const [key,items] of groups){const first=items[0];const box=el('div','lex');box.append(el('div','he',stripAccent(first.surface)),el('p','',first.dictionary),el('p','muted',items.length+' opened occurrence'+(items.length===1?'':'s')));const b=el('button','','Explore in text');b.onclick=()=>navigateToken(first.id);box.append(b);host.append(box)}}
+function refreshAudit(){dataStatus();$('audit').textContent='Raw events: '+profile.events.length+' · completed sessions: '+profile.sessions.length+'. Automatic adaptation is disabled. '+(pending.length?'Unsaved events: '+pending.length:'No pending events in memory.')}
+function endReading(){let current=profile.events.filter(e=>e.session===session);if(current.length&&!profile.sessions.some(x=>x.id===session)){profile.sessions.push({id:session,completedAt:new Date().toISOString(),eventCount:current.length,distinctOpenedTokens:new Set(current.filter(e=>e.stage>0).map(e=>e.tokenId)).size,policy:'observe-only'});const ok=save();$('readerStatus').textContent=ok?'Reading finished. Your place and encounters are saved.':'Session retained in memory; export before closing.';session=makeId();closeWord()}else $('readerStatus').textContent='No new reading actions to summarize.'}
+$('endSession').onclick=endReading;$('closeInspector').onclick=closeWord;$('toggleEnglish').onclick=()=>{english=!english;$('toggleEnglish').setAttribute('aria-pressed',String(english));renderVerses()};$('toggleAccents').onclick=()=>{accents=!accents;$('toggleAccents').setAttribute('aria-pressed',String(accents));renderVerses();renderInspector()};$('smaller').onclick=()=>{fontsize=Math.max(26,fontsize-4);document.documentElement.style.setProperty('--he-size',fontsize+'px')};$('larger').onclick=()=>{fontsize=Math.min(60,fontsize+4);document.documentElement.style.setProperty('--he-size',fontsize+'px')};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>changeTab(b.dataset.tab));$('exportData').onclick=()=>{const b=new Blob([JSON.stringify({format:'HebrewReadingLab',version:1,...profile},null,2)],{type:'application/json'});const a=el('a');a.href=URL.createObjectURL(b);a.download='Hebrew_Reading_Lab_learning.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('clearData').onclick=()=>{if(!confirm('Clear local learning history? Export a backup first if you want to keep it.'))return;try{localStorage.removeItem(KEY);profile={events:[],sessions:[],resume:null};pending=[];storageIssue='';closeWord();refreshAudit()}catch(e){$('dataStatus').textContent='Unable to clear local history.'}};
+renderVerses();dataStatus();$('verses').hidden=false;document.body.classList.add('interactive-ready');if(profile.resume?.verse){const target=$('v'+profile.resume.verse);if(target)setTimeout(()=>target.scrollIntoView({block:'start'}),80)}
+</script></body></html>
